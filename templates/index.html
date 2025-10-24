@@ -1,0 +1,92 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Piket Hari Ini</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        h5 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        p {
+            margin: 5px 0;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #ddd;
+            margin: 15px 0;
+        }
+        h6 {
+            color: #28a745;
+            margin-top: 20px;
+        }
+        .libur {
+            text-align: center;
+            color: #dc3545;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            h5, h6 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Jadwal Piket Hari Ini ({{ hari }}, {{ tanggal }})</h1>
+        <div class="card-body">
+            {% if jenis == 'libur' %}
+                <h5 class="libur">Hari Ini Libur</h5>
+                <p class="libur">Tidak ada piket hari ini.</p>
+            {% elif jenis == 'umum' %}
+                <h5>Pelajaran Umum</h5>
+                <p><strong>Ambil Jurnal:</strong> {{ ambil }}</p>
+                <p><strong>Balikin Jurnal:</strong> {{ balikin }}</p>
+                <p><strong>Nyapu:</strong> {{ nyapu|join(', ') }}</p>
+            {% else %}
+                <h5>Pelajaran Kejuruan</h5>
+                <p><strong>Ambil Jurnal:</strong> {{ ambil }}</p>
+                <p><strong>Balikin Jurnal:</strong> {{ balikin }}</p>
+                <hr>
+                <h6>Absen Kecil (1-20):</h6>
+                <p><strong>Ngepel:</strong> {% if ngepel_kecil %}{{ ngepel_kecil|join(', ') }}{% else %}Tidak ada {% if note_kecil %}({{ note_kecil }}){% endif %}{% endif %}</p>
+                <p><strong>Nyapu:</strong> {{ nyapu_kecil|join(', ') }}</p>
+                <hr>
+                <h6>Absen Besar (21-40):</h6>
+                <p><strong>Ngepel:</strong> {{ ngepel_besar|join(', ') }}</p>
+                <p><strong>Nyapu:</strong> {{ nyapu_besar|join(', ') }}</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

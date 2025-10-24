@@ -1,0 +1,94 @@
+<!-- templates/admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Piket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        input[type="password"] {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .alert {
+            color: #dc3545;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Piket</h1>
+        {% if not authenticated %}
+            <form method="post">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                {% if error %}
+                    <div class="alert">{{ error }}</div>
+                {% endif %}
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        {% else %}
+            <form method="post">
+                <button type="submit" name="action" value="advance" class="btn-primary">Reset Piket</button>
+                <button type="submit" name="action" value="reset" class="btn-danger">Reset Semua</button>
+            </form>
+            <a href="/admin?logout=true" class="btn-secondary" style="display: block; text-align: center; text-decoration: none; padding: 10px; border-radius: 5px;">Logout</a>
+        {% endif %}
+    </div>
+</body>
+</html>
